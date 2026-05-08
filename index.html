@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidad — FacturaSnap</title>
+<meta name="description" content="Política de Privacidad de FacturaSnap. Cómo recolectamos, almacenamos y protegemos tus datos.">
+<meta name="robots" content="index, follow">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --accent: #016FD0;
+    --border: #e5e7eb;
+    --code-bg: #f4f4f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0a0a;
+      --fg: #ededed;
+      --muted: #9ca3af;
+      --accent: #4da3ff;
+      --border: #27272a;
+      --code-bg: #18181b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 40px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  p { margin: 12px 0; }
+  ul { padding-left: 20px; margin: 12px 0; }
+  li { margin: 4px 0; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { font-weight: 600; }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 0.9em;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<main>
+<h1>Política de Privacidad — FacturaSnap</h1>
+<p class="meta">
+  <strong>Última actualización:</strong> 8 de mayo de 2026<br>
+  <strong>Vigente desde:</strong> 8 de mayo de 2026
+</p>
+
+<p>FacturaSnap (la "App") es desarrollada y operada por Enrique Gómez Junco ("nosotros"). Esta política explica qué datos recolectamos, cómo los almacenamos, con quién los compartimos y qué derechos tienes sobre ellos.</p>
+
+<p>Si tienes dudas: <strong><a href="mailto:enriquegomezjunco@me.com">enriquegomezjunco@me.com</a></strong>.</p>
+
+<hr>
+
+<h2>1. Resumen rápido</h2>
+<ul>
+  <li>FacturaSnap es una app financiera personal que sincroniza tus transacciones bancarias para ayudarte a llevar tus gastos.</li>
+  <li>Tus datos viven en tu cuenta privada de iCloud (CloudKit) y en infraestructura AWS cifrada con KMS — nunca en bases de datos compartidas con otros usuarios.</li>
+  <li>No vendemos datos. No los compartimos con anunciantes. No los usamos para entrenar modelos.</li>
+  <li>Puedes borrar tu cuenta y todos los datos asociados desde <strong>Configuración → Eliminar cuenta</strong>.</li>
+</ul>
+
+<hr>
+
+<h2>2. Datos que recolectamos</h2>
+
+<h3>2.1 Cuenta (Supabase Auth)</h3>
+<ul>
+  <li><strong>Email</strong> y un identificador único de usuario (UUID).</li>
+  <li>Provisto cuando creas tu cuenta o usas Sign in with Apple.</li>
+  <li>Almacenado en Supabase (Frankfurt, EU) con cifrado en reposo.</li>
+</ul>
+
+<h3>2.2 Conexiones bancarias y credenciales</h3>
+<ul>
+  <li>Cuando conectas un banco con email + contraseña (AMEX, Banamex, BBVA, Santander, Banorte), las credenciales se cifran <strong>en tu dispositivo</strong> con AES-256-GCM antes de salir.</li>
+  <li>La clave de sesión se genera por conexión y se transmite junto al texto cifrado.</li>
+  <li>En servidor, las credenciales nunca se descifran fuera del worker que ejecuta el scrape.</li>
+</ul>
+
+<h3>2.3 Conexiones por sesión web (Clara y similares)</h3>
+<p>Cuando conectas un servicio que usa login federado (por ejemplo <strong>Clara con Google SSO</strong>), la App actúa como agente de usuario para sincronizar tus transacciones:</p>
+<ul>
+  <li>Capturamos los <strong>tokens de sesión de tu navegador</strong> (cookies + tokens de autenticación de Auth0) cuando completas el login en una WebView dentro de la app.</li>
+  <li>El bundle se cifra <strong>en tu dispositivo</strong> antes de salir hacia nuestra infraestructura.</li>
+  <li>Se almacena cifrado en AWS DynamoDB (KMS-protected).</li>
+  <li><strong>Solo se usa para llamadas read-only a tu cuenta.</strong></li>
+  <li><strong>Nunca se comparte con terceros.</strong></li>
+  <li>Puedes revocarlo en cualquier momento desde <strong>Configuración → Cuentas → Eliminar Clara</strong>.</li>
+</ul>
+<p>Esta práctica es estándar en agregadores financieros como Plaid, MX y Belvo.</p>
+
+<h3>2.4 Transacciones bancarias</h3>
+<ul>
+  <li>Los movimientos sincronizados (fecha, monto, comercio, categoría, último 4 de tarjeta) se almacenan en la base de datos privada CloudKit de tu cuenta iCloud.</li>
+  <li>No tenemos acceso al contenido de tus transacciones desde nuestros servidores — viven exclusivamente en tu iCloud privado y en el dispositivo.</li>
+</ul>
+
+<h3>2.5 Recibos y facturas</h3>
+<ul>
+  <li>Las imágenes que escaneas se procesan localmente en el dispositivo con Apple Vision OCR.</li>
+  <li>Los PDF/XML de facturas que descargas/subes se almacenan en tu CloudKit privado.</li>
+</ul>
+
+<h3>2.6 Push notifications (APNs)</h3>
+<ul>
+  <li>Tu <em>device token</em> de Apple Push Notification Service se almacena en DynamoDB asociado a tu user ID, para enviarte silent pushes cuando termina un sync server-side.</li>
+  <li>El token se borra automáticamente cuando borras la app o cierras sesión.</li>
+</ul>
+
+<h3>2.7 Diagnósticos y errores (Sentry)</h3>
+<ul>
+  <li>En caso de crash, enviamos un stack trace y un identificador anónimo a Sentry.</li>
+  <li><strong>No</strong> enviamos contenido de transacciones, credenciales ni emails.</li>
+</ul>
+
+<h3>2.8 Datos de mercado (servicios de terceros)</h3>
+<ul>
+  <li>La App consulta APIs públicas para obtener precios de inversiones (CoinGecko, Banxico, Mercado Pago, Bitso) y tasas FX (open.er-api.com).</li>
+  <li>Esas consultas NO incluyen datos personales — solo el ticker o moneda solicitados.</li>
+</ul>
+
+<hr>
+
+<h2>3. Cómo se almacenan los datos</h2>
+<table>
+  <thead>
+    <tr><th>Categoría</th><th>Lugar</th><th>Cifrado</th><th>Acceso por nosotros</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Email + UUID</td><td>Supabase Auth (EU)</td><td>TLS + AES en reposo</td><td>Sí (vía Supabase admin)</td></tr>
+    <tr><td>Credenciales bancarias</td><td>AWS DynamoDB</td><td>AES-256-GCM end-to-end + KMS</td><td>No (cifradas con clave del dispositivo)</td></tr>
+    <tr><td>Sesiones Clara / session-bridge</td><td>AWS DynamoDB</td><td>AES-256-GCM end-to-end + KMS</td><td>No</td></tr>
+    <tr><td>Transacciones, recibos, facturas</td><td>iCloud CloudKit privado</td><td>Cifrado por Apple en tránsito y reposo</td><td>No</td></tr>
+    <tr><td>Device token APNs</td><td>AWS DynamoDB</td><td>TLS + KMS</td><td>Sí (limitado a routing de pushes)</td></tr>
+    <tr><td>Stack traces</td><td>Sentry</td><td>TLS</td><td>Sí (lectura para debugging)</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2>4. Quién tiene acceso a tus datos</h2>
+<ul>
+  <li><strong>Tú</strong> tienes acceso completo desde tu dispositivo y desde otros dispositivos donde inicies sesión con la misma cuenta iCloud.</li>
+  <li><strong>Nosotros</strong> podemos acceder a metadatos de cuenta (email, conexiones activas) para fines de soporte cuando tú lo solicites. No accedemos a tu CloudKit privado — Apple no nos da esa capacidad.</li>
+  <li><strong>Apple</strong> procesa los datos de CloudKit bajo su propia política de privacidad.</li>
+  <li><strong>AWS</strong> procesa los datos cifrados bajo su <a href="https://aws.amazon.com/compliance/gdpr-center/">Data Processing Addendum</a>.</li>
+  <li><strong>Supabase</strong> procesa email y autenticación bajo su <a href="https://supabase.com/privacy">Privacy Policy</a>.</li>
+  <li><strong>No</strong> compartimos datos con anunciantes, brokers de datos, ni los vendemos.</li>
+</ul>
+
+<hr>
+
+<h2>5. Retención y eliminación</h2>
+<ul>
+  <li><strong>Datos en iCloud</strong>: viven mientras tú los conserves. Borrar la app NO los elimina; debes hacerlo desde <strong>Configuración → Eliminar cuenta</strong> o desde Ajustes de iCloud.</li>
+  <li><strong>Conexiones bancarias y sesiones cifradas</strong>: cuando eliminas una cuenta desde <strong>Configuración → Cuentas</strong>, el servidor recibe <code>DELETE /connections/{id}</code> y la conexión queda pausada inmediatamente. Las credenciales/sesiones cifradas se borran de DynamoDB en un máximo de <strong>24 horas</strong>.</li>
+  <li><strong>Eliminar tu cuenta completa</strong>: borra credenciales, sesiones, device tokens y registro Supabase. Datos de iCloud quedan en tu control (Apple los maneja).</li>
+  <li><strong>Stack traces (Sentry)</strong>: retenidos 30 días por defecto.</li>
+</ul>
+
+<hr>
+
+<h2>6. Tus derechos</h2>
+<p>Bajo GDPR (Europa), CCPA (California) y la LFPDPPP (México), tienes derecho a:</p>
+<ul>
+  <li><strong>Acceder</strong> a los datos que tenemos sobre ti.</li>
+  <li><strong>Corregir</strong> datos incorrectos.</li>
+  <li><strong>Eliminar</strong> tu cuenta y todos los datos asociados.</li>
+  <li><strong>Portabilidad</strong>: exportar tus transacciones desde <strong>Configuración → Exportar datos</strong>.</li>
+  <li><strong>Oponerte</strong> a procesamiento (ej. cancelar push notifications).</li>
+</ul>
+<p>Para ejercer cualquiera de estos derechos: <strong><a href="mailto:enriquegomezjunco@me.com">enriquegomezjunco@me.com</a></strong>. Respondemos en máximo 30 días.</p>
+
+<hr>
+
+<h2>7. Seguridad</h2>
+<ul>
+  <li>TLS 1.3 para todas las comunicaciones.</li>
+  <li>AES-256-GCM para credenciales y bundles de sesión.</li>
+  <li>AWS KMS para custodia de claves de servidor.</li>
+  <li>iCloud CloudKit con cifrado end-to-end manejado por Apple.</li>
+  <li>Tokens APNs y JWT Supabase son los únicos identificadores autenticados — nunca usamos passwords compartidos.</li>
+</ul>
+<p>Si descubres una vulnerabilidad: <strong><a href="mailto:enriquegomezjunco@me.com?subject=Security">enriquegomezjunco@me.com</a></strong> con asunto "Security". Te respondemos en máximo 72h.</p>
+
+<hr>
+
+<h2>8. Menores de edad</h2>
+<p>FacturaSnap no está dirigida a menores de 18 años. No recolectamos datos a sabiendas de menores. Si crees que un menor nos ha enviado datos, contáctanos para borrarlos.</p>
+
+<hr>
+
+<h2>9. Cambios a esta política</h2>
+<p>Si cambiamos algo material, te notificaremos en la app antes de que el cambio entre en vigor. La fecha de "Última actualización" arriba refleja el último cambio.</p>
+
+<hr>
+
+<h2>10. Jurisdicción</h2>
+<p>Esta política se rige por las leyes de México. Cualquier disputa se resuelve en tribunales de Monterrey, Nuevo León.</p>
+
+<footer>
+<p>FacturaSnap es una marca registrada en uso por Enrique Gómez Junco. Todos los derechos reservados.</p>
+</footer>
+</main>
+</body>
+</html>
